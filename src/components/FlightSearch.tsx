@@ -1,6 +1,5 @@
 import { Flex, Button, Input } from '@chakra-ui/react'
 import type { FlightSearchProps } from '../types/flightForm'
-import type { LocationData } from '../types/locationsSearch'
 import CitySearchCombobox from './CitySearchCombobox'
 
 function FlightSearch({
@@ -14,17 +13,17 @@ function FlightSearch({
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
-  const handleDepartureSelect = (city: LocationData | null) => {
+  const handleDepartureSelect = (iataCode: string | null) => {
     setForm((prev) => ({
       ...prev,
-      originLocationCode: city?.iataCode || ''
+      originLocationCode: iataCode || ''
     }));
   };
 
-  const handleDestinationSelect = (city: LocationData | null) => {
+  const handleDestinationSelect = (iataCode: string | null) => {
     setForm((prev) => ({
       ...prev,
-      destinationLocationCode: city?.iataCode || ''
+      destinationLocationCode: iataCode || ''
     }));
   };
 

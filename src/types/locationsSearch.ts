@@ -13,7 +13,7 @@ export type LocationResponse = {
   meta: Meta;
 };
 
-type Relationship = {
+export type Relationship = {
   id: string;       // например "CDG"
   type: string;     // например "Airport"
   href: string;     // ссылка на ресурс
@@ -43,6 +43,13 @@ type Meta = {
 
 export interface CitySearchComboboxProps {
   placeholder?: string;
-  onCitySelect: (city: LocationData | null) => void;
+  onCitySelect: (iataCode: string | null) => void;
   value?: string;
+}
+
+export interface mappedCities {
+  id: string;
+  categoryId: string;
+  name: string;
+  countryCode: string;
 }

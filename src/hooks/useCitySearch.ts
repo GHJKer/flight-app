@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { apiClient } from '../services/apiClient'
+import { v4 as uuidv4 } from 'uuid';
 import type { LocationResponse } from '../types/locationsSearch.ts';
 
 export function useCitySearch() {
@@ -18,6 +19,7 @@ export function useCitySearch() {
             const apiResponse = await apiClient.get<LocationResponse>('/v1/reference-data/locations/cities', {
                 params,
             });
+
             setSitiesRespone(apiResponse);
         } catch (error) {
             console.error('Error fetching cities:', error);
